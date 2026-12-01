@@ -737,11 +737,11 @@ Future hosting:
 
 - [x] Add an eager landing page and a lazy-loaded watchlist route. Verify both locally with the sample-data API.
 - [x] Install local MongoDB and verify it responds to a shell ping.
-- [ ] Connect FastAPI to MongoDB and verify application connectivity.
-- [ ] Define instrument and quote schemas and a market data provider interface.
-- [ ] Build watchlist add/remove APIs and connect them to MongoDB.
-- [ ] Add symbol management to the dashboard.
-- [ ] Verify entries persist across reloads and display market, currency, source, and quote timestamps.
+- [x] Connect FastAPI to MongoDB and verify application connectivity.
+- [x] Define instrument and quote schemas and provide sample market data.
+- [x] Build MongoDB-backed watchlist add/remove APIs.
+- [x] Add symbol management to the dashboard.
+- [x] Verify entries persist across reloads and display market, currency, source, and quote timestamps.
 
 **Deliverable:** Manage a persistent watchlist and view sample market data.
 

@@ -15,6 +15,31 @@
     <button class="btn btn-outline-dark" type="button" (click)="load()">Retry</button>
   }
   @case ('ready') {
+    <form class="row g-3 align-items-end mb-4" novalidate (submit)="$event.preventDefault(); add()">
+      <div class="col-sm-4">
+        <label class="form-label" for="watchlist-symbol">Symbol</label>
+        <input class="form-control" id="watchlist-symbol" [formField]="instrumentForm.symbol"
+               autocomplete="off" />
+      </div>
+      <div class="col-sm-auto">
+        <label class="form-label" for="watchlist-exchange">Exchange</label>
+        <select class="form-select" id="watchlist-exchange" [formField]="instrumentForm.exchange">
+          <option value="NASDAQ">NASDAQ</option>
+          <option value="NSE">NSE</option>
+        </select>
+      </div>
+      <div class="col-sm-auto">
+        <button class="btn btn-primary" type="submit" [disabled]="saving()">Add symbol</button>
+      </div>
+      @if (instrumentForm.symbol().touched()) {
+        @for (error of instrumentForm.symbol().errors(); track error.kind) {
+          <p class="col-12 text-danger mb-0" role="alert">{{ error.message }}</p>
+        }
+      }
+    </form>
+    @if (saveError()) {
+      <p class="alert alert-warning" role="alert">{{ saveError() }}</p>
+    }
     @if (view.watchlist.quotes.length === 0) {
       <p>No symbols on the watchlist.</p>
     } @else {
@@ -27,6 +52,8 @@
               <th scope="col">Exchange</th>
               <th scope="col" class="text-end">Price</th>
               <th scope="col" class="text-end">Daily change</th>
+            <th scope="col">Quote time (UTC)</th>
+            <th scope="col"><span class="visually-hidden">Actions</span></th>
             </tr>
           </thead>
           <tbody>
@@ -34,13 +61,30 @@
               <tr>
                 <th scope="row">{{ quote.symbol }}</th>
                 <td>{{ quote.exchange }}</td>
-                <td class="text-end text-nowrap">{{ quote.price | currency: quote.currency : 'code' }}</td>
-                <td class="text-end text-nowrap"
-                    [class.text-success]="quote.daily_change_percent > 0"
-                    [class.text-danger]="quote.daily_change_percent < 0">
-                  {{ quote.daily_change_percent > 0 ? '+' : '' }}{{ quote.daily_change_percent | number: '1.2-2' }}%
-                </td>
-              </tr>
+                <td class="text-end text-nowrap">
+                @if (quote.price !== null) {
+                  {{ quote.price | currency: quote.currency : 'code' }}
+                } @else {
+                  {{ quote.currency }} · Unavailable
+                }
+              </td>
+              @let change = quote.daily_change_percent;
+              <td class="text-end text-nowrap"
+                  [class.text-success]="change !== null && change > 0"
+                  [class.text-danger]="change !== null && change < 0">
+                @if (change !== null) {
+                  {{ change > 0 ? '+' : '' }}{{ change | number: '1.2-2' }}%
+                } @else {
+                  —
+                }
+              </td>
+              <td class="text-nowrap">{{ (quote.quoted_at | date: 'medium' : 'UTC') ?? '—' }}</td>
+              <td>
+                <button class="btn btn-sm btn-outline-secondary" type="button" [disabled]="saving()"
+                        [attr.aria-label]="'Remove ' + quote.symbol + ' from ' + quote.exchange"
+                        (click)="remove(quote)">Remove</button>
+              </td>
+            </tr>
             }
           </tbody>
         </table>

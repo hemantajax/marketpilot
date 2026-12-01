@@ -1,6 +1,6 @@
 # Local development
 
-Install Node.js 22.22.3 or newer within the 22.x line, or Node.js 26. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) for the backend. uv can install the Python 3.12 version selected in `backend/api/.python-version`. The initial scaffold uses fixed sample quotes and runs without MongoDB or broker credentials.
+Install Node.js 22.22.3 or newer within the 22.x line, or Node.js 26. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) for the backend. uv can install the Python 3.12 version selected in `backend/api/.python-version`. The watchlist requires local MongoDB and uses sample quotes without broker credentials.
 
 ## Start the API
 
@@ -29,9 +29,10 @@ Open <http://127.0.0.1:4200>. The dev server proxies `/api` to FastAPI on port 8
 
 ## Validate changes
 
-- From `backend/api`, run `uv run --locked pytest`.
+- With MongoDB running, run `uv run --locked pytest` in `backend/api`. The watchlist tests create and clean up isolated databases.
 - From `frontend/dashboard`, run `npm run build`.
 - With both servers running, check `curl -fsS http://127.0.0.1:4200/api/health` for `{"status":"ok"}`. Open the landing page, select **Open watchlist**, and check for the Sample data label and USD and INR quotes. Refresh `/watchlist` to verify that it also works as a direct link.
+- Add a symbol, reload the page, remove the symbol, and reload again to verify persistence. Symbols without a sample quote show the exchange currency and an unavailable price.
 - Stop FastAPI and reload the dashboard. Check that the error and Retry button appear. Restart FastAPI and select Retry to reload the watchlist.
 
 ## Local credentials
@@ -51,6 +52,6 @@ brew services start mongodb-community@8.0
 mongosh 'mongodb://127.0.0.1:27017' --quiet --eval 'db.adminCommand({ ping: 1 })'
 ```
 
-Expect `{ ok: 1 }`. Keep MongoDB bound to loopback for local development. The current sample watchlist continues to use fixed quotes. FastAPI will connect to MongoDB when persistent watchlist management is implemented.
+Expect `{ ok: 1 }`. Keep MongoDB bound to loopback for local development. FastAPI defaults to `mongodb://127.0.0.1:27017` and the `marketpilot` database. Set `MONGODB_URI` or `MONGODB_DATABASE` in the root `.env` to override those defaults.
 
 On Apple Silicon, if your terminal cannot find `brew` or `mongosh`, run `eval "$(/opt/homebrew/bin/brew shellenv)"` first.
