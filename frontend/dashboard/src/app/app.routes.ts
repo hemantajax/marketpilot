@@ -9,5 +9,10 @@ export const routes: Routes = [
     title: 'Watchlist | MarketPilot',
     loadComponent: () => import('./features/watchlist/watchlist').then((module) => module.Watchlist),
   },
+  {
+    path: 'analysis/:exchange/:symbol',
+    title: 'Indicators | MarketPilot',
+    loadComponent: () => import('./features/analysis/analysis').then((module) => module.Analysis),
+  },
   { path: '**', redirectTo: '' },
 ];

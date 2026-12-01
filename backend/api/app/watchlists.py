@@ -1,54 +1,18 @@
-from datetime import datetime, timezone
-from typing import Annotated, Literal
+from typing import Literal
 
 from fastapi import APIRouter, HTTPException, Request
-from pydantic import BaseModel, StringConstraints
+from pydantic import BaseModel
 from pymongo import ReturnDocument
 from pymongo.errors import ConnectionFailure
 
-Exchange = Literal["NASDAQ", "NSE"]
-Symbol = Annotated[
-    str,
-    StringConstraints(strip_whitespace=True, to_upper=True,
-                      pattern=r"^[A-Za-z0-9][A-Za-z0-9.&-]{0,19}$"),
-]
-
-
-class Instrument(BaseModel):
-    symbol: Symbol
-    exchange: Exchange
-
-
-class SampleQuote(Instrument):
-    currency: Literal["USD", "INR"]
-    price: float | None = None
-    daily_change_percent: float | None = None
-    quoted_at: datetime | None = None
-
+from app.market_data import Exchange, Instrument, SampleQuote, Symbol, sample_market_data
 
 class Watchlist(BaseModel):
     source: Literal["sample"] = "sample"
     quotes: list[SampleQuote]
 
 
-class SampleMarketData:
-    _quoted_at = datetime(2026, 1, 2, 15, 0, tzinfo=timezone.utc)
-    _prices = {("NASDAQ", "AAPL"): (205.42, 1.24), ("NSE", "INFY"): (1542.85, -0.68)}
-
-    def quote(self, instrument: Instrument) -> SampleQuote:
-        currency = "USD" if instrument.exchange == "NASDAQ" else "INR"
-        prices = self._prices.get((instrument.exchange, instrument.symbol))
-        if prices is None:
-            return SampleQuote(**instrument.model_dump(), currency=currency)
-        price, change = prices
-        return SampleQuote(
-            **instrument.model_dump(), currency=currency, price=price,
-            daily_change_percent=change, quoted_at=self._quoted_at,
-        )
-
-
 router = APIRouter(prefix="/api/watchlists", tags=["watchlist"])
-market_data = SampleMarketData()
 WATCHLIST_ID = "default"
 STARTER_INSTRUMENTS = [
     Instrument(symbol="AAPL", exchange="NASDAQ").model_dump(),
@@ -73,7 +37,7 @@ def update_watchlist(request: Request, update: dict | None = None) -> Watchlist:
         raise HTTPException(status_code=503, detail="Watchlist database unavailable") from exc
 
     return Watchlist(quotes=[
-        market_data.quote(Instrument.model_validate(entry)) for entry in document["instruments"]
+        sample_market_data.quote(Instrument.model_validate(entry)) for entry in document["instruments"]
     ])
 
 

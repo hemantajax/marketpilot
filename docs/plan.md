@@ -747,14 +747,10 @@ Future hosting:
 
 ## Phase 2 — Indicators
 
-- [ ] Implement EMA 20/50/200.
-- [ ] Implement RSI.
-- [ ] Implement MACD.
-- [ ] Implement ATR.
-- [ ] Implement relative volume.
-- [ ] Implement VWAP where intraday data is available.
-- [ ] Add unit tests.
-- [ ] Build indicator display.
+- [x] Implement EMA 20/50/200, RSI 14, MACD 12/26/9, ATR 14, and relative volume against the previous 20 bars.
+- [x] Add calculation and API tests.
+- [x] Add a lazy-loaded indicator page from the watchlist.
+- [ ] Implement VWAP when an intraday candle provider is available.
 
 **Deliverable:** Technical analysis for watchlist symbols.
 

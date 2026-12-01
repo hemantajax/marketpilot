@@ -59,7 +59,9 @@
           <tbody>
             @for (quote of view.watchlist.quotes; track quote.exchange + ':' + quote.symbol) {
               <tr>
-                <th scope="row">{{ quote.symbol }}</th>
+                <th scope="row">
+                <a [routerLink]="['/analysis', quote.exchange, quote.symbol]">{{ quote.symbol }}</a>
+              </th>
                 <td>{{ quote.exchange }}</td>
                 <td class="text-end text-nowrap">
                 @if (quote.price !== null) {

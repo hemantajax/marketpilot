@@ -1,0 +1,33 @@
+<a routerLink="/watchlist">Back to watchlist</a>
+<h1 class="h3 mt-3">{{ symbol() }} indicators</h1>
+
+@if (analysis.hasValue()) {
+  @let result = analysis.value();
+  <p class="text-body-secondary">
+    Sample daily candles · {{ exchange() }} · {{ result.currency }} ·
+    {{ result.as_of | date: 'medium' : 'UTC' }} UTC
+  </p>
+  <div class="table-responsive bg-white border rounded">
+    <table class="table mb-0">
+      <caption class="visually-hidden">Daily technical indicators</caption>
+      <thead>
+        <tr><th scope="col">Indicator</th><th scope="col" class="text-end">Value</th></tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.label) {
+          <tr>
+            <th scope="row">{{ row.label }}</th>
+            <td class="text-end">{{ (row.value | number: '1.2-2') ?? 'Unavailable' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else if (unavailable()) {
+  <p role="status">No sample candle history is available for this symbol.</p>
+} @else if (analysis.error()) {
+  <p class="alert alert-warning" role="alert">Couldn’t load the indicators.</p>
+  <button class="btn btn-outline-dark" type="button" (click)="analysis.reload()">Retry</button>
+} @else {
+  <p role="status">Loading indicators…</p>
+}

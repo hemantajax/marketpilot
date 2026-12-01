@@ -3,6 +3,7 @@ import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { FormField, form, pattern, required, submit } from '@angular/forms/signals';
+import { RouterLink } from '@angular/router';
 import { firstValueFrom, type Observable } from 'rxjs';
 
 import { WatchlistApi, type Instrument, type WatchlistResponse } from './watchlist-api';
@@ -14,7 +15,7 @@ type WatchlistState =
 
 @Component({
   selector: 'app-watchlist',
-  imports: [CurrencyPipe, DatePipe, DecimalPipe, FormField],
+  imports: [CurrencyPipe, DatePipe, DecimalPipe, FormField, RouterLink],
   templateUrl: './watchlist.html',
 })
 export class Watchlist {
