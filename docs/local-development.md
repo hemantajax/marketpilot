@@ -1,6 +1,6 @@
 # Local development
 
-Install Node.js 22.22.3 or newer within the 22.x line, or Node.js 26 and Python 3.12. The initial scaffold uses fixed sample quotes and runs without MongoDB or broker credentials.
+Install Node.js 22.22.3 or newer within the 22.x line, or Node.js 26. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) for the backend. uv can install the Python 3.12 version selected in `backend/api/.python-version`. The initial scaffold uses fixed sample quotes and runs without MongoDB or broker credentials.
 
 ## Start the API
 
@@ -8,11 +8,12 @@ From the repository root, run the following commands in one terminal.
 
 ```sh
 cd backend/api
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -e '.[test]'
-python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+uv run --locked uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
+
+Open <http://127.0.0.1:8000/docs> to try the API.
+
+`uv run --locked` checks `uv.lock`, prepares the local `.venv`, and runs the command inside it. Run `uv sync --locked` if you want to prepare the environment separately, for example before selecting `backend/api/.venv/bin/python` in VS Code.
 
 ## Start the dashboard
 
@@ -28,7 +29,7 @@ Open <http://127.0.0.1:4200>. The dev server proxies `/api` to FastAPI on port 8
 
 ## Validate changes
 
-- From `backend/api` with the virtual environment active, run `python -m pytest`.
+- From `backend/api`, run `uv run --locked pytest`.
 - From `frontend/dashboard`, run `npm run build`.
 - With both servers running, check `curl -fsS http://127.0.0.1:4200/api/health` for `{"status":"ok"}`. Open the dashboard and check for the Sample data label and USD and INR quotes.
 - Stop FastAPI and reload the dashboard. Check that the error and Retry button appear. Restart FastAPI and select Retry to reload the watchlist.
