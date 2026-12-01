@@ -37,3 +37,20 @@ Open <http://127.0.0.1:4200>. The dev server proxies `/api` to FastAPI on port 8
 ## Local credentials
 
 For future integrations, copy `.env.example` to `.env` at the repository root and set the required values there. FastAPI reads this file server-side. Keep broker exports in the ignored `.local/` directory.
+
+## MongoDB for persistent watchlist development
+
+On macOS with Homebrew, install and start MongoDB Community 8.0 as a user service.
+
+```sh
+brew update
+brew tap mongodb/brew
+brew trust mongodb/brew
+brew install mongodb-community@8.0
+brew services start mongodb-community@8.0
+mongosh 'mongodb://127.0.0.1:27017' --quiet --eval 'db.adminCommand({ ping: 1 })'
+```
+
+Expect `{ ok: 1 }`. Keep MongoDB bound to loopback for local development. The current sample watchlist continues to use fixed quotes. FastAPI will connect to MongoDB when persistent watchlist management is implemented.
+
+On Apple Silicon, if your terminal cannot find `brew` or `mongosh`, run `eval "$(/opt/homebrew/bin/brew shellenv)"` first.
