@@ -1,0 +1,17 @@
+<h1 class="h3">Research</h1>
+<p class="text-body-secondary">Prepare a research packet to review independently or share with an AI assistant.</p>
+<div class="d-flex gap-2 mb-3" role="group" aria-label="Choose a research symbol">
+  @for (instrument of instruments; track instrument.symbol) {
+    <button type="button" class="btn btn-sm btn-outline-dark"
+            [class.active]="selected().symbol === instrument.symbol"
+            [attr.aria-pressed]="selected().symbol === instrument.symbol"
+            (click)="selected.set(instrument)">{{ instrument.symbol }}</button>
+  }
+</div>
+<pre class="border rounded bg-white p-3 text-wrap">{{ packet() }}</pre>
+<div class="d-flex flex-wrap gap-3 align-items-center">
+  <a class="btn btn-primary" [href]="downloadUrl()" [download]="selected().symbol + '-research.md'">
+    Download Markdown
+  </a>
+  <a [routerLink]="['/analysis', selected().exchange, selected().symbol]">View sample indicators</a>
+</div>

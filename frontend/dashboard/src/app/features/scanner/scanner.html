@@ -1,0 +1,33 @@
+<h1 class="h3">Buy scanner</h1>
+<p class="text-body-secondary">Sample signals for your watchlist, based on synthetic candles.</p>
+@if (scan.hasValue()) {
+  <div class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Filter scanner results">
+    @for (option of filters; track option) {
+      <button type="button" class="btn btn-sm btn-outline-dark" [class.active]="filter() === option"
+              [attr.aria-pressed]="filter() === option" (click)="filter.set(option)">{{ option === 'All' ? option : labels[option] }}</button>
+    }
+  </div>
+  @if (candidates().length) {
+    <ul class="list-group">
+      @for (candidate of candidates(); track candidate.exchange + ':' + candidate.symbol) {
+        <li class="list-group-item p-3">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <a class="fw-semibold" [routerLink]="['/analysis', candidate.exchange, candidate.symbol]">
+              {{ candidate.symbol }}
+            </a>
+            <span class="text-body-secondary">{{ candidate.exchange }}</span>
+            <span class="badge text-bg-secondary">{{ labels[candidate.signal] }}</span>
+          </div>
+          <p class="mb-0 mt-2">{{ candidate.reason }}</p>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p role="status">No symbols match this filter.</p>
+  }
+} @else if (scan.error()) {
+  <p class="alert alert-warning" role="alert">Couldn’t load scanner results.</p>
+  <button class="btn btn-outline-dark" type="button" (click)="scan.reload()">Retry</button>
+} @else {
+  <p role="status">Loading scanner results…</p>
+}

@@ -1,0 +1,59 @@
+<h1 class="h3">Paper trading</h1>
+<p class="text-body-secondary">Practice reviewing a buy order using sample prices. Decisions reset when you leave this page.</p>
+
+<section class="border rounded bg-white p-3 mb-4" aria-labelledby="paper-preview">
+  <h2 class="h5" id="paper-preview">Order preview</h2>
+  <form class="row g-3 align-items-end" novalidate (submit)="$event.preventDefault(); requestReview()">
+    <div class="col-sm-auto">
+      <label class="form-label" for="paper-symbol">Symbol</label>
+      <select id="paper-symbol" class="form-select" [formField]="orderForm.symbol">
+        <option value="AAPL">AAPL · NASDAQ</option>
+        <option value="INFY">INFY · NSE</option>
+      </select>
+    </div>
+    <div class="col-sm-auto">
+      <label class="form-label" for="paper-quantity">Shares</label>
+      <input id="paper-quantity" class="form-control" type="number" [formField]="orderForm.quantity" />
+    </div>
+    <div class="col-sm-auto">
+      <button class="btn btn-primary" type="submit" [disabled]="!canReview()">
+        Review paper buy
+      </button>
+    </div>
+  </form>
+  @if (preview(); as order) {
+    <p class="mt-3 mb-0">
+      Estimated notional <strong>{{ order.total | currency: order.currency : 'code' }}</strong>
+      · Demo order limit {{ order.limit | currency: order.currency : 'code' }}
+    </p>
+    @if (order.total > order.limit) {
+      <p class="text-danger mt-2 mb-0" role="status">This exceeds the demo order limit.</p>
+    }
+  } @else {
+    <p class="text-danger mt-3 mb-0" role="status">Enter a whole number of shares between 1 and 100.</p>
+  }
+</section>
+
+@if (pending(); as order) {
+  <section class="border rounded bg-white p-3 mb-4" aria-labelledby="paper-approval">
+    <h2 class="h5" id="paper-approval">Pending approval</h2>
+    <p>Buy {{ order.quantity }} {{ order.symbol }} at {{ order.unitPrice | currency: order.currency : 'code' }} per share.</p>
+    <div class="d-flex gap-2">
+      <button type="button" class="btn btn-primary" (click)="decide('Approved')">Approve simulation</button>
+      <button type="button" class="btn btn-outline-secondary" (click)="decide('Rejected')">Reject</button>
+    </div>
+  </section>
+}
+
+<h2 class="h5">Session decisions</h2>
+@if (decisions().length) {
+  <ul class="list-group mb-4">
+    @for (decision of decisions(); track decision.id) {
+      <li class="list-group-item">{{ decision.status }} · {{ decision.preview.quantity }} {{ decision.preview.symbol }}</li>
+    }
+  </ul>
+} @else {
+  <p class="text-body-secondary">No decisions yet.</p>
+}
+<h2 class="h5">Backtesting</h2>
+<p class="text-body-secondary">Results will appear after a historical backtest runs.</p>

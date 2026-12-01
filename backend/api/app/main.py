@@ -8,6 +8,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 from pymongo import MongoClient
 
 from app.indicators import router as indicators_router
+from app.scanner import router as scanner_router
 from app.watchlists import router as watchlist_router
 
 
@@ -48,6 +49,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_api_route("/api/health", health, methods=["GET"])
     app.include_router(watchlist_router)
     app.include_router(indicators_router)
+    app.include_router(scanner_router)
     return app
 
 

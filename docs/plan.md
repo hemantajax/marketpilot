@@ -625,6 +625,7 @@ GET    /api/portfolio
 GET    /api/positions
 
 POST   /api/scanner/run
+GET    /api/scanner
 GET    /api/signals
 
 GET    /api/positions/monitor
@@ -756,6 +757,7 @@ Future hosting:
 
 ## Phase 3 — Buy Scanner
 
+- [x] Show current watchlist signals from the sample-data scanner API, with reasons and links to indicators.
 - [ ] Define strategy configuration.
 - [ ] Implement trend detection.
 - [ ] Implement momentum confirmation.
@@ -763,9 +765,10 @@ Future hosting:
 - [ ] Identify support/resistance candidates.
 - [ ] Generate buy/watch/no-trade candidates.
 - [ ] Calculate invalidation levels.
-- [ ] Build scanner UI.
 
 **Deliverable:** Explainable potential buy opportunities.
+
+**Frontend previews:** Positions shows sample holdings and trailing stops. Paper trading includes an in-session order preview, demo order limit, and approval or rejection. Research exports a Markdown request. Integrations shows the data feed, read-only INDmoney, and live trading status. Work on each backend follows the phases below.
 
 ## Phase 4 — Sell Monitor and Trailing Stops
 

@@ -43,10 +43,10 @@ class SampleMarketData:
         currency = "USD" if instrument.exchange == "NASDAQ" else "INR"
         prices = self._prices.get((instrument.exchange, instrument.symbol))
         if prices is None:
-            return SampleQuote(**instrument.model_dump(), currency=currency)
+            return SampleQuote(symbol=instrument.symbol, exchange=instrument.exchange, currency=currency)
         price, change = prices
         return SampleQuote(
-            **instrument.model_dump(), currency=currency, price=price,
+            symbol=instrument.symbol, exchange=instrument.exchange, currency=currency, price=price,
             daily_change_percent=change, quoted_at=self._quoted_at,
         )
 

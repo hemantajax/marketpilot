@@ -1,0 +1,26 @@
+<h1 class="h3">Position monitor</h1>
+<p class="text-body-secondary">Sample holdings and trailing stops.</p>
+<div class="table-responsive bg-white border rounded">
+  <table class="table align-middle mb-0">
+    <caption class="visually-hidden">Sample position signals by instrument</caption>
+    <thead><tr>
+      <th scope="col">Symbol</th>
+      <th scope="col">Sample price</th>
+      <th scope="col">Trailing stop</th>
+      <th scope="col">Signal</th>
+    </tr></thead>
+    <tbody>
+      @for (position of positions; track position.symbol) {
+        <tr>
+          <th scope="row">
+            <a [routerLink]="['/analysis', position.exchange, position.symbol]">{{ position.symbol }}</a>
+            <span class="d-block fw-normal text-body-secondary">{{ position.exchange }}</span>
+          </th>
+          <td class="text-nowrap">{{ position.price | currency: position.currency : 'code' }}</td>
+          <td class="text-nowrap">{{ position.stop | currency: position.currency : 'code' }}</td>
+          <td><strong>{{ position.status }}</strong><div>{{ position.reason }}</div></td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

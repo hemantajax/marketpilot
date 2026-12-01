@@ -34,6 +34,7 @@ Open <http://127.0.0.1:4200>. The dev server proxies `/api` to FastAPI on port 8
 - With both servers running, check `curl -fsS http://127.0.0.1:4200/api/health` for `{"status":"ok"}`. Open the landing page, select **Open watchlist**, and check for the Sample data label and USD and INR quotes. Refresh `/watchlist` to verify that it also works as a direct link.
 - Add a symbol, reload the page, remove the symbol, and reload again to verify persistence. Symbols without a sample quote show the exchange currency and an unavailable price.
 - Select **AAPL** or **INFY** in the watchlist to view indicators calculated from synthetic daily candles. Symbols without sample history show an empty state.
+- Open **Scanner** and filter the sample signals from the saved watchlist. On **Paper trading**, review and approve or reject a demo order. On **Research**, select a symbol and download its Markdown packet.
 - Stop FastAPI and reload the dashboard. Check that the error and Retry button appear. Restart FastAPI and select Retry to reload the watchlist.
 
 ## Local credentials

@@ -59,3 +59,17 @@ def test_watchlist_changes_persist_and_retries_are_idempotent(watchlist_app):
         removed = client.delete("/api/watchlists/NASDAQ/MSFT")
         assert removed.status_code == 200
         assert "MSFT" not in [quote["symbol"] for quote in removed.json()["quotes"]]
+
+
+def test_scanner_uses_the_saved_watchlist(watchlist_app):
+    with TestClient(watchlist_app) as client:
+        assert client.post("/api/watchlists", json={"exchange": "NASDAQ", "symbol": "MSFT"}).status_code == 200
+        response = client.get("/api/scanner")
+
+    assert response.status_code == 200
+    results = response.json()
+    assert results["source"] == "sample"
+    by_symbol = {candidate["symbol"]: candidate for candidate in results["candidates"]}
+    assert set(by_symbol) == {"AAPL", "INFY", "MSFT"}
+    assert by_symbol["MSFT"]["signal"] == "NO_TRADE"
+    assert by_symbol["INFY"]["signal"] == "WATCH"
