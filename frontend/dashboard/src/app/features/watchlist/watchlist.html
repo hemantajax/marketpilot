@@ -84,9 +84,12 @@
               </td>
               <td class="text-nowrap">{{ (quote.quoted_at | date: 'medium' : 'UTC') ?? '—' }}</td>
               <td>
-                <button class="btn btn-sm btn-outline-secondary" type="button" [disabled]="saving()"
+                <button class="btn btn-sm btn-outline-secondary icon-button" type="button"
+                        title="Remove from watchlist" [disabled]="saving()"
                         [attr.aria-label]="'Remove ' + quote.symbol + ' from ' + quote.exchange"
-                        (click)="remove(quote)">Remove</button>
+                        (click)="remove(quote)">
+                  <span class="ti-trash" aria-hidden="true"></span>
+                </button>
               </td>
             </tr>
             }

@@ -1,3 +1,8 @@
+@font-face {
+  font-family: "Themify Icons";
+  src: url("themify-icons/themify-icons/fonts/themify.woff") format("woff");
+}
+
 body {
   background: #f4f7fb;
   color: #18263d;
@@ -149,6 +154,21 @@ a:not(.btn):focus-visible {
   border-color: #ff9fa9;
   background: #ffe0e4;
   color: #a90d24;
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  padding: 0.4rem;
+}
+
+.ti-trash::before {
+  font-family: "Themify Icons";
+  font-size: 1rem;
+  line-height: 1;
+  content: "\e605";
 }
 
 @media (max-width: 575.98px) {
