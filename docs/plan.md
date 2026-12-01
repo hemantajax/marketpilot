@@ -735,6 +735,7 @@ Future hosting:
 
 ## Phase 1 — Persistent Watchlists and Market Data
 
+- [x] Add an eager landing page and a lazy-loaded watchlist route. Verify both locally with the sample-data API.
 - [ ] Configure local MongoDB and verify connectivity.
 - [ ] Define instrument and quote schemas and a market data provider interface.
 - [ ] Build watchlist add/remove APIs and connect them to MongoDB.

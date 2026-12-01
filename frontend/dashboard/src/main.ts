@@ -1,6 +1,10 @@
 import { provideHttpClient } from '@angular/common/http';
 import { bootstrapApplication } from '@angular/platform-browser';
+import { provideRouter } from '@angular/router';
 
-import { Dashboard } from './app/dashboard/dashboard';
+import { App } from './app/app';
+import { routes } from './app/app.routes';
 
-bootstrapApplication(Dashboard, { providers: [provideHttpClient()] }).catch(console.error);
+bootstrapApplication(App, {
+  providers: [provideHttpClient(), provideRouter(routes)],
+}).catch(console.error);

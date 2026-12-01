@@ -31,7 +31,7 @@ Open <http://127.0.0.1:4200>. The dev server proxies `/api` to FastAPI on port 8
 
 - From `backend/api`, run `uv run --locked pytest`.
 - From `frontend/dashboard`, run `npm run build`.
-- With both servers running, check `curl -fsS http://127.0.0.1:4200/api/health` for `{"status":"ok"}`. Open the dashboard and check for the Sample data label and USD and INR quotes.
+- With both servers running, check `curl -fsS http://127.0.0.1:4200/api/health` for `{"status":"ok"}`. Open the landing page, select **Open watchlist**, and check for the Sample data label and USD and INR quotes. Refresh `/watchlist` to verify that it also works as a direct link.
 - Stop FastAPI and reload the dashboard. Check that the error and Retry button appear. Restart FastAPI and select Retry to reload the watchlist.
 
 ## Local credentials
