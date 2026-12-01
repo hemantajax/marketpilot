@@ -127,6 +127,30 @@ a:not(.btn):focus-visible {
   padding-inline: 1rem;
 }
 
+.market-badge {
+  display: inline-block;
+  padding: 0.16rem 0.55rem;
+  border: 1px solid #d6dfe9;
+  border-radius: 0.4rem;
+  background: #f0f3f7;
+  color: #42536d;
+  font-size: 0.875rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.market-badge-positive {
+  border-color: #6cdd97;
+  background: #cef8dd;
+  color: #006b36;
+}
+
+.market-badge-negative {
+  border-color: #ff9fa9;
+  background: #ffe0e4;
+  color: #a90d24;
+}
+
 @media (max-width: 575.98px) {
   .app-brand {
     flex-basis: 100%;

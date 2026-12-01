@@ -71,11 +71,13 @@
                 }
               </td>
               @let change = quote.daily_change_percent;
-              <td class="text-end text-nowrap"
-                  [class.text-success]="change !== null && change > 0"
-                  [class.text-danger]="change !== null && change < 0">
+              <td class="text-end text-nowrap">
                 @if (change !== null) {
-                  {{ change > 0 ? '+' : '' }}{{ change | number: '1.2-2' }}%
+                  <span class="market-badge"
+                        [class.market-badge-positive]="change > 0"
+                        [class.market-badge-negative]="change < 0">
+                    {{ change > 0 ? '+' : '' }}{{ change | number: '1.2-2' }}%
+                  </span>
                 } @else {
                   —
                 }

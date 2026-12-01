@@ -16,7 +16,9 @@
               {{ candidate.symbol }}
             </a>
             <span class="text-body-secondary">{{ candidate.exchange }}</span>
-            <span class="badge text-bg-secondary">{{ labels[candidate.signal] }}</span>
+            <span class="market-badge" [class.market-badge-positive]="candidate.signal === 'BUY_CANDIDATE'">
+              {{ labels[candidate.signal] }}
+            </span>
           </div>
           <p class="mb-0 mt-2">{{ candidate.reason }}</p>
         </li>

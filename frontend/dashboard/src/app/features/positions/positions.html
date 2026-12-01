@@ -18,7 +18,12 @@
           </th>
           <td class="text-nowrap">{{ position.price | currency: position.currency : 'code' }}</td>
           <td class="text-nowrap">{{ position.stop | currency: position.currency : 'code' }}</td>
-          <td><strong>{{ position.status }}</strong><div>{{ position.reason }}</div></td>
+          <td>
+            <span class="market-badge" [class.market-badge-negative]="position.status === 'Review exit'">
+              {{ position.status }}
+            </span>
+            <div class="mt-1">{{ position.reason }}</div>
+          </td>
         </tr>
       }
     </tbody>
