@@ -5,17 +5,17 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
   selector: 'app-root',
   imports: [RouterLink, RouterLinkActive, RouterOutlet],
   template: `
-    <header class="border-bottom bg-white">
-      <nav class="container d-flex flex-wrap align-items-center gap-3 py-3" aria-label="Main navigation">
-        <a class="link-dark fw-semibold" routerLink="/" routerLinkActive
+    <header class="app-header">
+      <nav class="container app-navigation" aria-label="Main navigation">
+        <a class="app-brand" routerLink="/" routerLinkActive
            [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">MarketPilot</a>
         @for (item of navigation; track item.path) {
-          <a [routerLink]="item.path" routerLinkActive="fw-semibold"
+          <a class="app-nav-link" [routerLink]="item.path" routerLinkActive
              ariaCurrentWhenActive="page">{{ item.label }}</a>
         }
       </nav>
     </header>
-    <main class="container py-5">
+    <main class="container app-content">
       <router-outlet />
     </main>
   `,

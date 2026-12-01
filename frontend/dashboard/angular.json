@@ -15,7 +15,7 @@
             "index": "src/index.html",
             "tsConfig": "tsconfig.json",
             "outputPath": "dist/dashboard",
-            "styles": ["node_modules/bootstrap/dist/css/bootstrap.min.css", "src/styles.css"]
+            "styles": ["node_modules/bootswatch/dist/litera/bootstrap.min.css", "src/styles.css"]
           }
         },
         "serve": {
