@@ -79,6 +79,8 @@ a:not(.btn):focus-visible {
 
 .app-content {
   padding-block: clamp(1.5rem, 4vw, 3rem);
+  --market-negative-color: #a90d24;
+  --market-negative-background: #ffe0e4;
   --bs-success-rgb: 8, 112, 80;
   --bs-danger-rgb: 170, 41, 54;
 }
@@ -152,8 +154,8 @@ a:not(.btn):focus-visible {
 
 .market-badge-negative {
   border-color: #ff9fa9;
-  background: #ffe0e4;
-  color: #a90d24;
+  background: var(--market-negative-background);
+  color: var(--market-negative-color);
 }
 
 .icon-button {
@@ -162,6 +164,16 @@ a:not(.btn):focus-visible {
   min-width: 2.25rem;
   min-height: 2.25rem;
   padding: 0.4rem;
+}
+
+.icon-button.btn-outline-danger {
+  --bs-btn-color: var(--market-negative-color);
+  --bs-btn-border-color: #ff9fa9;
+  --bs-btn-hover-color: var(--market-negative-color);
+  --bs-btn-hover-bg: var(--market-negative-background);
+  --bs-btn-hover-border-color: var(--market-negative-color);
+  --bs-btn-active-bg: var(--market-negative-color);
+  --bs-btn-active-border-color: var(--market-negative-color);
 }
 
 .ti-trash::before {
