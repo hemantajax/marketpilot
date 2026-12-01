@@ -1,0 +1,56 @@
+<header class="border-bottom bg-white">
+  <div class="container py-3 fw-semibold">MarketPilot</div>
+</header>
+
+<main class="container py-5">
+  <div class="d-flex align-items-center gap-3 mb-3">
+    <h1 class="h3 mb-0">Watchlist</h1>
+    @if (state().status === 'ready') {
+      <span class="badge text-bg-secondary">Sample data</span>
+    }
+  </div>
+
+  @let view = state();
+  @switch (view.status) {
+    @case ('loading') {
+      <p role="status">Loading watchlist…</p>
+    }
+    @case ('error') {
+      <div class="alert alert-warning" role="alert">Couldn’t load the watchlist.</div>
+      <button class="btn btn-outline-dark" type="button" (click)="load()">Retry</button>
+    }
+    @case ('ready') {
+      @if (view.watchlist.quotes.length === 0) {
+        <p>No symbols on the watchlist.</p>
+      } @else {
+        <div class="table-responsive bg-white border rounded">
+          <table class="table align-middle mb-0">
+            <caption class="visually-hidden">Sample quotes by symbol and exchange</caption>
+            <thead>
+              <tr>
+                <th scope="col">Symbol</th>
+                <th scope="col">Exchange</th>
+                <th scope="col" class="text-end">Price</th>
+                <th scope="col" class="text-end">Daily change</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (quote of view.watchlist.quotes; track quote.exchange + ':' + quote.symbol) {
+                <tr>
+                  <th scope="row">{{ quote.symbol }}</th>
+                  <td>{{ quote.exchange }}</td>
+                  <td class="text-end text-nowrap">{{ quote.price | currency: quote.currency : 'code' }}</td>
+                  <td class="text-end text-nowrap"
+                      [class.text-success]="quote.daily_change_percent > 0"
+                      [class.text-danger]="quote.daily_change_percent < 0">
+                    {{ quote.daily_change_percent > 0 ? '+' : '' }}{{ quote.daily_change_percent | number: '1.2-2' }}%
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    }
+  }
+</main>
